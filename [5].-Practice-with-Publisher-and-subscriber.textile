@@ -1,0 +1,83 @@
+Day 5
+
+昨天我們討論到publisher 跟 subscriber今天我們就稍微來時做練習一下
+***
+Publisher
+***
+
+首先我們來練習publisher，同時也可練習一些前幾週有學到的指令來監看ROS運作的狀態
+我們先來建立一個node在前幾週創建的beginner_tutorials中
+<pre><code>cd catkin_ws/src/beginner_tutorials/src </code></pre>
+從官方網站下載練習的py程式碼
+<pre><code>wget https://raw.github.com/ros/ros_tutorials/kinetic-devel/rospy_tutorials/001_talker_listener/talker.py</code></pre>
+並且把這個載下來的talker.py 設定成可以直接透過rosrun的執行檔
+<pre><code>chmod +x talker.py</code></pre>
+設定完成之後我們就可以直接利用rosrun beginner_tutorials talker.py 執行這個node了
+這邊也要特別注意每次有更新程式碼不需要重新再輸入一次catkin_make，除非你有新增node
+
+執行之前我們來看一下這支程式的內容
+<pre><code>#!/usr/bin/env python #要讓程式可以使用rosrun要加這行
+import rospy   #導入ros的python套件
+from std_msgs.msg import String  #導入message來定義topic格式
+
+def talker():
+    pub = rospy.Publisher('chatter', String, queue_size=10)
+	# rospy.Publisher('對應topic', [型態], queue_size=[一次的資料數量])
+    rospy.init_node('talker', anonymous=True)  #node初始化，anonymous true 不要匿名
+    rate = rospy.Rate(10) # 10hz 每秒傳送訊息的次數
+    while not rospy.is_shutdown():
+        hello_str = "hello world %s" % rospy.get_time()
+        rospy.loginfo(hello_str)
+        pub.publish(hello_str)  #將hello_str發佈到 topic上面
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass</code></pre>
+
+我們透過
+<pre><code>rosnode list</code></pre>
+可以看到正在運行的node 也就是talker.py 
+接著我們用
+<pre><code>rostopic echo /chatter</code></pre>
+就可以看到我們從talker publish 到chatter這個topic中的資料
+
+***
+
+Subscriber
+
+接著我們練習subscriber，官方也有提供練習的程式可以自行下載，並且chmod讓rosrun可以執行該程式
+<pre><code>wget https://raw.github.com/ros/ros_tutorials/kinetic-devel/rospy_tutorials/001_talker_listener/listener.py
+chmod +x listener.py</code></pre>
+
+接著我們來分析一下這支程式主要的內容
+
+
+
+
+
+
+
+
+<pre><code>#!/usr/bin/env python
+
+import rospy
+from std_msgs.msg import String
+
+def callback(data123):
+    rospy.loginfo(rospy.get_caller_id() + 'I heard %s', data123.data)	#取得監聽的資料並顯示出來
+
+def listener():
+
+    rospy.init_node('listener', anonymous=True)
+
+    rospy.Subscriber('chatter', String, callback)	#設定監聽的topic點以及傳輸格是，若有資料啟動callback
+    rospy.spin()	#讓訪問topic不中斷
+
+if __name__ == '__main__':
+    listener()</code></pre>
+我們可以看到當兩支程式運行時可以再listener這邊看到從talker publish的資料
+
+那我們今天就到這裡吧~~~~
