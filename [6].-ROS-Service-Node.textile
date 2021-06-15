@@ -1,0 +1,97 @@
+Day 6
+我們今天來介紹一下Service。
+Service跟Topic一樣是ROS在傳輸資料上面的一個方法，不同的是topic 是透過發布以及訂閱的制度(publish,subscribe)，
+而service使用的是伺服器(server)以及客戶(client)的制度，也就是說今天client會向server提出(request)而server接收到則返回指定的response。
+service 及 topic比較圖如下
+!https://d1dwq032kyr03c.cloudfront.net/upload/images/20181030/20112348kwU6zz0ubw.png!
+(引用自:https://ithelp.ithome.com.tw/articles/10206721)
+
+
+***
+Service
+
+我們今天就來實作service node。
+首先一樣建立一個 .py 檔案並且讓該檔案可以使用rosrun執行。(在創建新檔案時需要使用catkin_make)
+<pre><code>roscd beginner_tutorials/src
+vim add_two_ints_server.py
+chmod +x add_two_ints_server.py</code></pre>
+
+我們來看一下這個.py檔的內容
+<pre><code>#!/usr/bin/env python
+
+from rospy_tutorials.srv import *   #匯入service 的套件
+import rospy
+
+def handle_add_two_ints(req):
+    print "Returning [%s + %s = %s]"%(req.a, req.b, (req.a + req.b))
+    return AddTwoIntsResponse(req.a + req.b)
+
+def add_two_ints_server():
+    rospy.init_node('add_two_ints_server')  #起始server node
+    s = rospy.Service('add_two_ints', AddTwoInts, handle_add_two_ints)
+    #rospy.Service('service 名稱',service 型態, 呼叫的函數)
+    print "Ready to add two ints."
+    rospy.spin()  #持續偵測有沒有要求輸入
+
+if __name__ == "__main__":
+    add_two_ints_server()</code></pre>
+
+透過rosrun就可以成功執行這支程式，但是你只會看到Ready to add two ints 因為你沒有輸入也就是request
+所以後面我們會介紹如何用service call 來模擬有client要求時的狀態並且顯示結果。
+我們先看一下service 型態的詳細內容(這邊用的是官方的型態 AddTwoInts)
+<pre><code>rossrv show rospy_tutorials/AddTwoInts</code></pre>
+rospy_tutorials 可以從上面那支程式中找到，也就是代表我們的AddTwoInts 這個型態的來源
+顯示出來可以看到
+<pre><code>int64 a
+int64 b
+---
+int64 sum
+#[---上面是輸入，下面是輸出]
+</code></pre>
+也就是說這個型態規定我們輸入兩個int64 a ,b 接著會輸出一個int64 sum。
+<pre><code>rosservice call /add_two_ints 1 9</code></pre>
+來測試一下假裝有client輸入1、9則該server回傳的responce的數值
+
+***
+Client
+完成server之後我們下一步要來建立一個client node，透過設定client node 對server產生request。
+一樣我們要建立一個node，但是這個node並不需要起始一個node，只需要對server建立一個request就可以，下面我們來分析這些這段程式碼
+<pre><code>#!/usr/bin/env python
+
+import sys
+import rospy
+from rospy_tutorials.srv import *
+
+def add_two_ints_client(x, y):
+    rospy.wait_for_service('add_two_ints')  #這邊client等待service的回覆
+    try:
+        add_two_ints = rospy.ServiceProxy('add_two_ints', AddTwoInts)  #add_two_ints[指定的server] AddTwoInts[指定型態]
+        resp1 = add_two_ints(x, y)
+        return resp1.sum  #sum 是AddTwoInts的輸出參數
+    except rospy.ServiceException, e:
+        print "Service call failed: %s"%e
+
+def usage():
+    return "%s [x y]"%sys.argv[0]
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        x = int(sys.argv[1])
+        y = int(sys.argv[2])
+    else:
+        print usage()
+        sys.exit(1)
+    print "Requesting %s+%s"%(x, y)
+    print "%s + %s = %s"%(x, y, add_two_ints_client(x, y))  #透過sys.argv 獲取我們的輸入，之後透過add_two進入副程式 </code></pre>
+
+我們要完成執行這一組sever及client首先要先執行server讓server開始等待client的要求
+接著就是要透過client傳送request
+<pre><code>rosrun beginner_tutorials  add_two_ints_client.py 5 6</code></pre>
+這樣就完成我們的service
+
+***
+
+我們來看一下rosservice的一些常用的指令
+rosservice list = 列出正在用的server
+rosservice type = 可以列出server的型態<必須是server正在運行當中>
+rosservice call = 可以模擬client進行request <rosservice call /servername 輸入>
