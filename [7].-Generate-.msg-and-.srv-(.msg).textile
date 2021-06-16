@@ -1,0 +1,66 @@
+Day 7 
+
+今天最主要的任務就是來了解我們在topic、service都中負責規定傳輸資料型態的兩個檔案 .msg、.srv。
+<pre><code>.msg 適用在topic，其中只需要紀錄輸入的型態就好，如此一來就可以透過 rosmsg show 來查看需要輸入的型態</code></pre>
+<pre><code>.srv 適用在service，需要記錄輸入以及輸出，因為service有包含了request、responce，也可以透過 rossrv show 來查看該.srv的輸入輸出型態</code></pre>
+
+我們馬上進入時做的部分
+.msg
+
+***
+
+
+1. 更改package and CMake
+第一步需要修改在你這個package內部的 package.xml以及CMakeList.txt
+我們先進到 package.xml看一下，直接增加message_generation用來建立message、message_runtime用來執行message
+<pre><code><build_depend>message_generation</build_depend>
+<exec_depend>message_runtime</exec_depend></code></pre>
+再來看一下 CMakeList.txt ，大部分要增加的部分官方已經打好了你只需要打開註解就好、或是增加自己的msg進去
+
+* <pre><code>find_package(catkin REQUIRED COMPONENTS
+   roscpp
+   rospy
+   std_msgs
+   message_generation
+)</code></pre>
+* 將catkin_package找到解除CATKIN_DEPENDS註解，並且增加message_runtime
+<pre><code>catkin_package(
+\# INCLUDE_DIRS include
+\# LIBRARIES beginner_tutorials
+  CATKIN_DEPENDS roscpp rospy std_msgs message_runtime
+\# DEPENDS system_lib
+  )</code></pre>
+* 找到  generate_messages 取消註解
+<pre><code>generate_messages(
+   DEPENDENCIES
+   std_msgs
+)</code></pre>
+
+***
+
+2. 建立自己的msg
+要在自己的package裡面建立一個mag資料夾，將所有你自己建立的.msg放在裡面，並且建立一個自己的my_mas.msg。
+<pre><code>$ mkdir msg
+$ cd msg
+$ vim my_msg.msg</code></pre>
+可以在自己的.msg裡面設定自己要的輸入格式以下範例一下
+<pre><code>int64 id
+string title
+string content</code></pre>
+
+***
+3. CMake 新增.msg
+在CMakeList.txt 中找到add_message_files，取消註解之後加入自己建立的.msg名稱(初始化石的message1、2都範例要記得刪掉)
+<pre><code> add_message_files(
+   FILES
+   my_msg.msg
+ )</code></pre>
+
+***
+4. 更新master
+一樣在新增資料之後需要重新執行catkin_make
+這樣就完成設定了
+***
+執行 rosmsg show my_msg 來看一下到底有沒有成功囉~~~
+
+下一篇我們來嘗試建立.srv
