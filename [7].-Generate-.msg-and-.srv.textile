@@ -1,0 +1,5 @@
+Day 7
+
+今天最主要的任務就是來了解我們在topic、service都中負責規定傳輸資料型態的兩個檔案 .msg、.srv。
+<pre><code>.msg 適用在topic，其中只需要紀錄輸入的型態就好，如此一來就可以透過 rosmsg show 來查看需要輸入的型態</code></pre>
+<pre><code>.srv 適用在server，需要記錄輸入以及輸出，因為service有包含了request、responce，也可以透過 rossrv show 來查看該.srv的輸入輸出型態</code></pre>
