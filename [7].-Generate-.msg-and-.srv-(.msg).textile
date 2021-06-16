@@ -63,4 +63,59 @@ string content</code></pre>
 ***
 執行 rosmsg show my_msg 來看一下到底有沒有成功囉~~~
 
+***
+
+***
+建立完.msg之後我們就可以在自己建立的node當中呼叫並且使用他
+我們透過之前建立過的publisher(talker.py)來做一個延伸的練習
+<pre><code>
+#!/usr/bin/env python
+import rospy
+from beginner_tutorials.msg import my_msg
+
+def talker():
+
+    pub1 = rospy.Publisher('chatter', my_msg, queue_size=10)
+    rospy.init_node('talker', anonymous=True)
+    rate = rospy.Rate(10) # 10hz
+    count = 0
+    while not rospy.is_shutdown():
+        msg1 = my_msg()   #使用my_msg()這個massage的傳輸型態
+        msg1.id = count   #設定裡面的參數
+        msg1.title = "HI HI ROS"   
+        msg1.content = "ROS massage"
+
+        pub1.publish(msg1)   #將資料publish到topic "chatter"中
+        rate.sleep()
+        count=count+1
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass</code></pre>
+
+一樣可以透過rostopic echo /chatter 來監測有甚麼東西輸入到topic裡面
+※這邊特別注意，如果同時要將兩筆甚至更多資料送到topic "chatter"則會報錯
+
+接著我們將publisher與subscriber做一個連結，以下是subscribe的程式
+<pre><code>import rospy
+from beginner_tutorials.msg import my_msg
+
+def callback(data123):
+    rospy.loginfo(rospy.get_caller_id() + 'I heard %s', data123.id)
+    print("id = ",data123.id)
+    print("name = ",data123.title)
+    print("content = ",data123.content)
+
+def listener():
+    rospy.init_node('listener', anonymous=True)
+    rospy.Subscriber('chatter', my_msg, callback)
+    rospy.spin()
+
+if __name__ == '__main__':
+    listener()</code></pre>
+
+可以看到我們的資料順利地從publisher 經過 topic 傳送到 subscriber
+
 下一篇我們來嘗試建立.srv
