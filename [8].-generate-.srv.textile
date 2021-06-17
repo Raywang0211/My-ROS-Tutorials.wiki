@@ -1,0 +1,92 @@
+Day 7 
+
+
+今天我們來建立自己的 .srv 
+因為昨天已經對於package.txt 針對新增.srv and .msg設定過了所以今天不需要再設定
+我們只需要建立一個自己的 srv資料夾接著在裡面建立我們自己的.srv檔案即可
+<pre><code>cd ~/catkin_ws/src/beginner_tutorials
+mkdir src
+cd src
+vim my_src.src</code></pre>
+
+* 進到 my_src裡面設定參數，跟msg不一樣這邊需要設定我們的輸入以及輸出，
+<pre><code>int64 id <<輸入>>
+---
+string name    (輸出)
+string gender
+int64 age
+int64 count</code></pre>
+* 接著到CMakeList.txt 找到add_service_file 解除註解並且加入 my_src
+<pre><code>add_service_files(
+  FILES
+  my_srv.srv
+)</code></pre>
+* 到根目路 ~/catkin_ws ，重新catkin_make 讓master抓到新的資料夾
+這樣就可以透過 rossrv show my_srv 看到我們設定好的資料型態
+<pre><code>int64 id
+---
+string name
+string gender
+int64 age
+int64 count</code></pre>
+
+完成自訂的srv
+
+***
+
+
+
+接下來更改之前的server_node來練習一下
+跟之前的程式差不多我們直接來看一下程式碼
+<pre><code>#!/usr/bin/env python
+
+from beginner_tutorials.srv import my_srv
+import rospy
+
+c=0
+def show_name_and_age(c):  #這個c 就是我們從client的輸入，可以透過 c.??來呼叫我們輸入的參數
+    print("back server going")
+    print("client = ",c.id)
+    global c
+    c=c+1
+    return "ray","male",25,c  #這邊按照srv設定的參數回傳相對應的資料數量以及型態
+
+def add_two_ints_server():
+
+    rospy.init_node('show_name_server')
+    s1 = rospy.Service('show_name',my_srv,show_name_and_age)
+    print("Ready to show name and age")
+    print("servername =  show_name")
+
+    rospy.spin()
+if __name__ == "__main__":
+    add_two_ints_server()</code></pre>
+
+另外 client的部分程式碼如下
+<pre><code>#!/usr/bin/env python
+
+import sys
+import rospy
+from beginner_tutorials.srv import my_srv  #import我們自訂的srv
+
+def usage():
+    print("ininininin")
+    return "%s [x y]"%sys.argv[0]
+
+if __name__ == "__main__":
+    if (len(sys.argv) == 2) :
+        z = int(sys.argv[1])
+    else:
+        print usage()
+        sys.exit(1)
+
+    rospy.wait_for_service("show_name")  #等待show_name service
+    proxy = rospy.ServiceProxy('show_name',my_srv)  #抓取它的位置
+    back = proxy(z)  #回傳的值 透過 back.?? 來呼喚
+
+    print("name = ",back.name)
+    print("gender = ",back.gender)
+    print("age = ",back.age)
+    print("count = ",back.count)</code></pre>
+
+這樣就完成了~~~~
