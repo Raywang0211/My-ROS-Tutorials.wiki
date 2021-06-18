@@ -20,5 +20,18 @@ Day 9
 一樣記錄到你退出為止，記錄完後一樣可以在資料夾中看到
 
 rosbag info <檔案名稱> 可以看到這個資料夾內紀錄了哪些topic 的東西，但是我們看不到詳細的內容。
-rosbag play <檔案名稱> 可以重新執行檔案內部的topic資料傳輸
+rosbag play <檔案名稱> 可以重新執行檔案內部的topic資料傳輸。若想同時看到輸出的資料可以打開subscriber同時監看。
+
+
+***
+
+
+另一外一種方法可以同時監看重新執行的.bag輸出並且可以將subscriber接收到的資料存起來，以下兩個步驟都要在獨立的terminal進行。
+* 先打開要監看的topic，並且設定要將輸出的資料存在哪個檔案中 <test_b.yaml> (terminal--1 執行)
+<pre><code>rostopic echo /chatter | tee test_b.yaml</code></pre>
+* 準備執行之前已存的.bag檔案
+<pre><code>time rosbag play talker_bag.bag --topics chatter</code></pre>(terminal--2 執行)
+執行中可以看到在terminal--1 顯示了topic chatter 的輸出
+執行完之後可以看到logbag 中有一個新的檔案 test_b.yaml，裡面記錄了topic所有的輸出。
+
 
