@@ -1,0 +1,24 @@
+Day 9
+
+今天主要介紹如何使用 rostopic recod，可以透過這個指令將運行過的node動作記錄下來，也可以重新再執行一次一模一樣的動作，
+而且subscriber接收到的東西也都一樣，不需要花時間再全部重跑一次實驗。
+
+***
+我們先在根目錄建立一個專門放log 的資料夾
+<pre><code>cd ~/logbag</code></pre>
+
+來看一下我們有那些正在運行的topic可以被我們記錄下來
+<pre><code>rostopic list -v</code></pre>
+一定要在執行中的才會被記錄下來
+我們執行talker、listen來測試一下，要確定這兩個的topic有出現在列表裡面，才是可以記錄的狀態喔
+接下來我們就可以開始記錄了，有兩中記錄方式
+* 記錄所有正在運行的topic行為:這個會記錄所有正在運行的topic的所有傳輸ID
+<pre><code>rosbag record -a</code></pre>
+執行後就開始記錄，一直到退出為止，就會產生一個有日期及時間的檔案在你建立的logfile裡面
+* 記錄你指定的topic行為:可以指定你想要單獨紀錄的topic且存成你指定的名字
+<pre><code>rostopic record -O talker_bag chatter <talker_bag是自己設的檔案名稱、chatter你指定的topic(也可多個)></code></pre>
+一樣記錄到你退出為止，記錄完後一樣可以在資料夾中看到
+
+rosbag info <檔案名稱> 可以看到這個資料夾內紀錄了哪些topic 的東西，但是我們看不到詳細的內容。
+rosbag play <檔案名稱> 可以重新執行檔案內部的topic資料傳輸
+
