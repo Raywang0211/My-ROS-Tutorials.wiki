@@ -58,7 +58,7 @@ Desktop-Full Install:Everything in Desktop plus 2D/3D simulators and 2D/3D perce
 Desktop Install: Everything in ROS-Base plus tools like rqt and rviz
 ROS-Base: ROS packaging, build, and communication libraries. No GUI tools.
 大小不同目的不同看個人需求囉，我這邊就選擇了最小的ROS-Base進行安裝，我不需要GUI，剩下的套件有需要再裝就好XD，就熱血開裝囉
-<pre><code>sudo apt install ros-noetic-ros-base</code></pre>
+<pre><code>sudo apt install ros-melodic-ros-base</code></pre>
 
 下一步要設定環境變數因此我們先執行
 <pre><code>source /opt/ros/noetic/setup.bash</code></pre>
