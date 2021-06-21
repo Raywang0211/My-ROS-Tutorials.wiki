@@ -69,9 +69,9 @@ ROS-Base: ROS packaging, build, and communication libraries. No GUI tools.
 source ~/.bashrc</code></pre>
 
 如果要安裝所需要的套件也是透過apt進行下載(這邊示範連續下載好多個套件)
-<pre><code>sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential</code></pre>
+<pre><code>sudo apt install python-rosdep python-rosinstall python-rosinstall-generator python-wstool build-essential</code></pre>
 這邊另外再安裝一個套件 rosdep 用來方便管理下載的套件包，並且初始化它
-<pre><code>sudo apt install python3-rosdep
+<pre><code>sudo apt install python-rosdep
 sudo rosdep init
 rosdep update</code></pre>
 初始化這個 rosdep 只需要初始一次之後它的設定就已經完成了，下一次使用的時候也不需要在另外初始，它會自動檢查你安裝的套件是否有相依的套件沒安裝到
