@@ -49,8 +49,10 @@ Day 1
 <pre><code>sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'</code></pre>
 
 下一步設定金鑰也是直接複製貼上即可
-<pre><code>sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654</code></pre>
+<pre><code>curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -</code></pre>
 系統會產生一串對應的序號(完全不需要理會它XD)
+<<若產error可能是curl 沒有安裝,可以直接執行>>
+<pre><code>sudo apt install curl</code></pre> 
 下一步為了確保你的ubuntu 的軟體包是最新的因此更新一下apt
 <pre><code>sudo apt update</code></pre>
 接著看你要安裝哪個版本，這邊你一定很好奇，我不是都已經在前面選定版本了這邊為啥還要再選一次? 同一個版本裡面有三個不同的呈現版本
