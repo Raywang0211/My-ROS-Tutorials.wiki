@@ -26,7 +26,9 @@ Manifest 指的就是描述檔，裡面紀錄套件包的功能以及輸入輸�
 ***
 
 介紹完相關的 tools 之後我們接著來建立一個package來玩玩看，但是在建立package 之前必須在ROS 上面建立一個workspace 好比我們在pycharm上面打程式之前要建立專案一樣。這邊我們透過catkin_make來建立我們的catkin workspace
-<pre><code>mkdir -p ~/catkin_ws/src
+
+<pre><code>source /opt/ros/<distro>/setup.bash
+mkdir -p ~/catkin_ws/src
 cd ~/catkin_ws/
 catkin_make</code></pre>
 建立完成後你的資料夾底下會出現兩個新的資料夾分別是 build、devel，並且在你建立的src中產生 CMakeLists.txt，
