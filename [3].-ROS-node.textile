@@ -24,6 +24,8 @@ roscpp [c 的套件]</code></pre>
 
 接著我們來嘗試打開一些範例的node
 <pre><code>rosrun [package_name] [node_name]</code></pre>
+先將官方提供的範例載下來
+<pre><code>sudo apt-get install ros-<distro>-ros-tutorials</code></pre>
 我們嘗試打開turtlesim這個package裡面的turtlesim_node這個node
 <pre><code>rosrun turtlesim turtlesim_node</code></pre>
 此時我們在透過rosnode list 就可以看到多了一個 /turtlesim 
@@ -35,15 +37,16 @@ roscpp [c 的套件]</code></pre>
 ***
 我們這邊力馬來實作一下如何建立一個自己的node並且運行他
 首先進到我們先前建立好的workspace底下的某個package裡面，我們要在某個package底下建立一個node
-<pre><code>cd catkin_ws/src/cd beginner_tutorials/src 
+<pre><code>cd catkin_ws/src/
+cd beginner_tutorials/src 
 vim hello.py #建立一個python 程式</code></pre>
 
 在這個node裡面輸入以下程式碼
 <pre><code>import rospy  #插入ROS的python套件包
 rospy.init_node('ROS_python_node')  #設定node的名稱，這個會顯示在rosnode list 上面喔
-rospy.info("hihi ros python code")  #印出資訊
+rospy.loginfo("hihi ros python code")  #印出資訊
 i=1
-while i==1
+while i==1：
   print("GOGOGOGO")</code></pre>
 
 到 catkin_ws/src/cd beginner_tutorials/src 路徑底下執行 python hello.py 這個我們寫好的node就可以正常運行了
