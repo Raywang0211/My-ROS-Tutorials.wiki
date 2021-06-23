@@ -29,23 +29,8 @@ Debug
 mkdir launch
 cd launch
 vim turtlemimic.lunch</code></pre>
-建立一個turtlemimic.lunch 檔案
-<pre><code><launch>
-
-  <group ns="turtlesim1">
-    <node pkg="turtlesim" name="sim" type="turtlesim_node"/>
-  </group>
-
-  <group ns="turtlesim2">
-    <node pkg="turtlesim" name="sim" type="turtlesim_node"/>
-  </group>
-
-  <node pkg="turtlesim" name="mimic" type="mimic">
-    <remap from="input" to="turtlesim1/turtle1"/>
-    <remap from="output" to="turtlesim2/turtle1"/>
-  </node>
-
-</launch></code></pre>
+建立一個turtlemimic.lunch 檔案(可以從官網複製)
+<pre><code><launch><group ns="turtlesim1"><node pkg="turtlesim" name="sim" type="turtlesim_node"/></group><group ns="turtlesim2"><node pkg="turtlesim" name="sim" type="turtlesim_node"/></group><node pkg="turtlesim" name="mimic" type="mimic"><remap from="input" to="turtlesim1/turtle1"/><remap from="output" to="turtlesim2/turtle1"/><</node>></launch></code></pre>
 
 接著透過
 <pre><code>roslaunch beginner_tutorials turtlemimic.launch</code></pre>
