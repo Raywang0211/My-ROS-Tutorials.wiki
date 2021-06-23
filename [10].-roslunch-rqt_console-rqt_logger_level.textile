@@ -1,0 +1,59 @@
+Day10
+
+除了logbag 之外ros也提供了視覺化的界面提供使用者更清楚的進行dbug
+所以今天我們就來快速的使用看看ros rqt
+首先我們先下載官方的練習檔案
+<pre><code>sudo apt-get install ros-melodic-rqt ros-melodic-rqt-common-plugins ros-melodic-turtlesim</code></pre>
+接著就可以啟動rqt_console 以及 rqt_logger_level
+<pre><code>rosrun rqt_console rqt_console
+rosrun rqt_logger_level rqt_logger_level</code></pre>
+開完之後試跑一個範例node
+<pre><code>rosrun turtlesim turtlesim_node
+rostopic pub /turtle1/cmd_vel geometry_msgs/Twist -r 1 -- '{linear: {x: 2.0, y: 0.0, z: 0.0}, angular: {x: 0.0,y: 0.0,z: 0.0}}'
+rqt</code></pre>
+就可以看到圖形化的界面其實滿容易懂的,可以清楚的看到現在正在執行的node以及message的傳輸
+執行 rqt 可以將node的連結圖像化讓使用者更容易了解
+
+rqt_logger_level 可以設定要看到的程式訊息等級
+Fatal
+Error
+Warn
+Info
+Debug
+若你設定要看到warn則fatal error warn都會顯示出來
+反之若只要看到fatal 則就只會有 fatal
+
+我們可以透過設定.launch來同時執行兩個不同或是相同的node
+進入我們的workspace
+<pre><code>roscd beginner_tutorials
+mkdir launch
+cd launch
+vim turtlemimic.lunch</code></pre>
+建立一個turtlemimic.lunch 檔案
+<pre><code><launch>
+
+  <group ns="turtlesim1">
+    <node pkg="turtlesim" name="sim" type="turtlesim_node"/>
+  </group>
+
+  <group ns="turtlesim2">
+    <node pkg="turtlesim" name="sim" type="turtlesim_node"/>
+  </group>
+
+  <node pkg="turtlesim" name="mimic" type="mimic">
+    <remap from="input" to="turtlesim1/turtle1"/>
+    <remap from="output" to="turtlesim2/turtle1"/>
+  </node>
+
+</launch></code></pre>
+
+接著透過
+<pre><code>roslaunch beginner_tutorials turtlemimic.launch</code></pre>
+就可以同時執行.lunch檔案裡面設定好的node
+在開一個新的terminal執行一個pub
+<pre><code>rostopic pub /turtlesim1/turtle1/cmd_vel geometry_msgs/Twist -r 1 -- '[2.0, 0.0, 0.0]' '[0.0, 0.0, -1.8]'
+rqt
+</code></pre>
+就可以看到兩隻烏龜在旋轉 也可以透過rqt>>  下一步直接選擇視覺化界面 Plugins > Introspection > Node Graph 就可以看到圖形了
+
+今天就這樣囉~～~～~
