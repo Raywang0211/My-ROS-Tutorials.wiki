@@ -34,14 +34,6 @@ Day 1
 ***
 
      
-本篇就是紀錄我第一次安裝ROS系統在 Ubuntu 18.04
-
-那我們就廢話少說開始吧~~~~~~
-在這個網站有三個比較穩定的ROS版本
-<pre><code>http://wiki.ros.org/ROS/Installation</code></pre>
-這次安裝的版本是 ROS Melodic Morenia ，也有嘗試安裝過 Noetic Ninjemys 但是因為Ubuntu版本的關係最後安裝失敗。
-從上面的網址直接選擇 Melodic Morenia接著直接選擇你要的作業系統，就會自動挑轉到安裝教學如下網址
-<pre><code>http://wiki.ros.org/noetic/Installation/Ubuntu</code></pre>
 
 根據官方的教學:
 首先我們打開 ubuntu 的 terminal 來設定系統的儲存庫可以允許 restricted,universe,multiverse 這三個
